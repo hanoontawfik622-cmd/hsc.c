@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HSC</title>
+
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+
+body{
+  margin:0;
+  font-family:'iBM Plex sans Arabic', sans-serif;
+  background:#111;
+  height:2000px;
+  cursor:none;
+}
+
+/* الدائرة الكبيرة */
+.cursor{
+  position:fixed;
+  width:40px;
+  height:40px;
+  border:2px solid gold;
+  border-radius:50%;
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  transition:0.1s;
+  z-index:9999;
+}
+
+/* النقطة الصغيرة */
+.cursor-dot{
+  position:fixed;
+  width:8px;
+  height:8px;
+  background:gold;
+  border-radius:50%;
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  z-index:9999;
+}
+
+header{
+  position:fixed;
+  top:10px;
+  width:95%;
+  right:50%;
+  transform:translateX(50%);
+  background:linear-gradient(90deg,#0b0800,hsl(52, 82%, 26%));
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 20px;
+  z-index:999;
+  border-radius:20px;
+  transition:0.3s;
+}
+/* عند النزول */
+header.scrolled{
+  padding:10px 20px;
+}
+
+/* اللوجو */
+.logo img{
+  width:80px;
+  transition:0.3s;
+}
+
+header.scrolled .logo img{
+  width:90px;
+}
+
+/* المنيو */
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:25px;
+  margin:0;
+  padding:0;
+}
+
+nav ul li{
+  position:relative;
+}
+
+nav ul li a{
+  text-decoration:none;
+  color:#fff;
+  font-size:15px;
+  transition:0.3s;
+}
+
+nav ul li a.active,
+nav ul li a:hover{
+  color:hwb(41 0% 74% / 0.708);
+}
+
+/* زر الرئيسية */
+.home-btn{
+  background:linear-gradient(45deg,hsl(55, 56%, 30%),hwb(53 0% 24%));
+  padding:6px 18px;
+  border-radius:20px;
+}
+
+/* ===== الخدمات ===== */
+.dropdown{
+  position:absolute;
+  top:45px;
+  right:0;
+  background:#000;
+  padding:10px;
+  border-radius:10px;
+  display:none;
+  flex-direction:column;
+  min-width:250px;
+}
+
+.dropdown.show{
+  display:flex;
+}
+
+.group h3{
+  margin:0;
+  cursor:pointer;
+  padding:10px;
+  color:#fff;
+  border-bottom:1px solid rgba(255,255,255,0.2);
+  font-size:14px;
+}
+
+.group h3:hover{
+  color:#ffd700;
+}
+
+.sub{
+  display:none;
+  flex-direction:column;
+  padding-right:10px;
+}
+
+.sub a{
+  padding:8px;
+  font-size:13px;
+  color:#fff;
+  text-decoration:none;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.sub a:hover{
+  background:#ffd700;
+  color:#000;
+  border-radius:5px;
+}
+
+.group.active .sub{
+  display:flex;
+}
+
+/* اللغة */
+.lang{
+  position:relative;
+  color:#fff;
+  cursor:pointer;
+}
+
+.lang-box{
+  position:absolute;
+  top:50px;
+  right:0;
+  background:hsl(0, 0%, 0%);
+  border-radius:10px;
+  padding:10px;
+  min-width:130px;
+
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(10px);
+  transition:0.3s;
+}
+.lang-box img{
+  width:18px;
+  height:12px;
+  object-fit:cover;
+  border-radius:2px;
+}
+.lang-box a{
+  color:#fff;
+  text-decoration:none;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:13px;
+  padding:6px;
+}
+
+/* عند hover */
+.lang-box a:hover{
+  color:#ffd700;
+}
+.lang-box.show{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+}
+
+/* موبايل */
+.menu-toggle{
+  display:none;
+  font-size:22px;
+  color:#fff;
+  cursor:pointer;
+}
+
+@media(max-width:768px){
+
+nav{
+  position:absolute;
+  top:70px;
+  right:0;
+  background:hsl(43, 92%, 5%);
+  width:100%;
+  display:none;
+}
+
+nav ul{
+  flex-direction:column;
+  padding:20px;
+}
+
+nav ul li{
+  margin-bottom:15px;
+}
+
+.menu-toggle{
+  display:block;
+}
+
+nav.active{
+  display:block;
+}
+
+}
+
+
+
+
+/* ===== FOOTER ===== */
+footer{
+  background:linear-gradient(180deg,#201506,#141200);
+  padding:60px 40px;
+  color:#fff;
+  position:relative;
+}
+
+/* container */
+.footer-container{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:40px;
+}
+
+/* column */
+.footer-col{
+  min-width:200px;
+}
+
+.footer-col h3{
+  margin-bottom:15px;
+  font-size:18px;
+  color:#fff;
+  position:relative;
+}
+
+.footer-col h3::after{
+  content:"";
+  position:absolute;
+  bottom:-5px;
+  right:0;
+  width:40px;
+  height:2px;
+  background:hsl(46, 100%, 29%);
+}
+
+/* links */
+.footer-col a{
+  display:block;
+  color:#ccc;
+  text-decoration:none;
+  margin:8px 0;
+  font-size:14px;
+  transition:0.3s;
+}
+
+.footer-col a:hover{
+  color:#ffd700;
+  transform:translateX(-5px);
+}
+
+/* logo section */
+.footer-logo img{
+  width:120px;
+  margin-bottom:10px;
+}
+
+.footer-logo p{
+  color:#aaa;
+  font-size:14px;
+  max-width:250px;
+}
+
+/* contact */
+.contact p{
+  margin:8px 0;
+  color:#ccc;
+  font-size:14px;
+}
+
+/* social */
+.social{
+  display:flex;
+  gap:10px;
+  margin-top:15px;
+}
+.social a{
+  display:inline-flex;
+  width:40px;
+  height:40px;
+  margin:5px;
+  justify-content:center;
+  align-items:center;
+  border-radius:50%;
+  background:#111;
+  color:#fff;
+  text-decoration:none;
+  font-size:18px;
+  transition:0.3s;
+}
+
+.social a:hover{
+  background:gold;
+  color:#000;
+  transform:scale(1.1);
+}
+/* bottom */
+.footer-bottom{
+  text-align:center;
+  margin-top:40px;
+  border-top:1px solid rgba(255,255,255,0.1);
+  padding-top:20px;
+  color:#888;
+  font-size:13px;
+}
+
+@media(max-width:768px){
+  .footer-container{
+    flex-direction:column;
+  }
+}
+/* ===== Variables ===== */
+:root{
+  --main-bg:#291f0c;
+  --card-bg:#251700;
+  --sidebar:#221701;
+  --border:#3a2803;
+
+  --primary:#caa64b;
+  --primary-dark:#8b6a1f;
+
+  --text:#ffffff;
+  --text-light:#cccccc;
+}
+
+/* ===== Layout ===== */
+.container{
+  display:flex;
+  height:100vh;
+  overflow:hidden;
+  color:var(--text);
+}
+
+/* ===== Left ===== */
+.left{
+  width:30%;
+  background:var(--sidebar);
+  padding:30px;
+}
+
+.left h2{
+  margin-bottom:20px;
+  color:var(--primary);
+}
+
+.left p{
+  color:var(--text-light);
+}
+
+/* ===== Right ===== */
+.right{
+  flex:1;
+  display:flex;
+  height:100%;
+}
+
+/* ===== Calendar ===== */
+.calendar{
+  width:60%;
+  padding:30px;
+}
+
+.days{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:10px;
+}
+
+.day{
+  padding:20px;
+  text-align:center;
+  background:#2e1d05;
+  border-radius:10px;
+  cursor:pointer;
+  border:1px solid var(--border);
+  transition:0.3s;
+  color:#fff;
+}
+
+.day:hover{
+  background:#5a3f0a;
+}
+
+/* ===== يوم مختار (واحد بس) ===== */
+.day.active{
+  background:var(--primary);
+  color:#000;
+  border:2px solid #fff;
+  box-shadow:0 0 15px rgba(202,166,75,0.6);
+}
+
+/* ===== Times ===== */
+.times{
+  width:40%;
+  padding:30px;
+  border-right:1px solid var(--border);
+
+  max-height:100%;
+  overflow-y:auto;
+}
+
+.time{
+  padding:15px;
+  margin:10px 0;
+  background:#2e1d05;
+  border-radius:10px;
+  cursor:pointer;
+  text-align:center;
+  border:1px solid var(--border);
+  transition:0.3s;
+  color:#fff;
+}
+
+.time:hover{
+  background:#5a3f0a;
+}
+
+/* ===== وقت مختار ===== */
+.time.active{
+  background:var(--primary);
+  color:#000;
+  border:2px solid #fff;
+  box-shadow:0 0 15px rgba(202,166,75,0.6);
+}
+
+/* ===== Scroll ===== */
+.times::-webkit-scrollbar{
+  width:6px;
+}
+
+.times::-webkit-scrollbar-thumb{
+  background:var(--primary);
+  border-radius:10px;
+}
+
+/* ===== Responsive ===== */
+@media(max-width:900px){
+  .container{
+    flex-direction:column;
+  }
+
+  .left{
+    width:100%;
+  }
+
+  .right{
+    flex-direction:column;
+  }
+
+  .calendar,
+  .times{
+    width:100%;
+  }
+}
+
+
+
+/* السكشن */
+.section{
+  position:relative;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:40px;
+  overflow:hidden;
+
+  /* بني متحرك */
+  background:linear-gradient(270deg, #271f0f, #433b20, #64542c, #1c1c1c);
+  background-size:600% 600%;
+  animation:moveBg 8s ease infinite;
+}
+
+/* طبقة شفافة فوق الخلفية */
+.section::before{
+  content:"";
+  position:absolute;
+  top:0;left:0;
+  width:100%;
+  height:100%;
+  background:rgba(255,255,255,0.06);
+  backdrop-filter:blur(6px);
+}
+
+/* المحتوى */
+.content{
+  position:relative;
+  max-width:700px;
+  color:#fff;
+}
+
+/* العناوين */
+h1{
+  font-size:42px;
+  margin-bottom:10px;
+}
+
+h2{
+  font-size:24px;
+  font-weight:400;
+  margin-bottom:20px;
+  color:#f0e6dc;
+}
+
+p{
+  font-size:16px;
+  line-height:1.8;
+  color:#ddd;
+  margin-bottom:30px;
+}
+
+/* الزر */
+button{
+  padding:14px 30px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  font-size:16px;
+  background:#fff;
+  color:#3b2412;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.05);
+}
+
+/* حركة الخلفية */
+@keyframes moveBg{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* Responsive */
+@media (max-width:600px){
+  h1{font-size:30px;}
+  h2{font-size:18px;}
+  p{font-size:14px;}
+}
+
+</style>
+</head>
+
+<body>
+<div class="cursor"></div>
+<div class="cursor-dot"></div>
+<header>
+<div class="logo">
+  <img src="white logo.png" alt="logo">
+</div>
+
+<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+<nav id="nav">
+<ul>
+
+<li><a href="index1.html" >الصفحة الرئيسية</a></li>
+<li><a href="about.html">من نحن</a></li>
+
+<li class="services">
+<a href="#" onclick="toggleServices(event)">الخدمات</a>
+
+<div class="dropdown" id="servicesMenu">
+
+  <div class="group">
+    <h3 onclick="toggleGroup(this)">التسويق الرقمي</h3>
+    <div class="sub">
+      <a href="AccountManagement.html">إدارة الحسابات</a>
+      <a href="VisualProduction.html">الإنتاج البصري</a>
+      <a href="production.html">حملات إعلانية</a>
+    </div>
+  </div>
+
+  <div class="group">
+    <h3 onclick="toggleGroup(this)">البرمجة</h3>
+    <div class="sub">
+      <a href="#">مواقع</a>
+      <a href="#">متاجر</a>
+    </div>
+  </div>
+
+  <div class="group">
+    <h3 onclick="toggleGroup(this)">التصميم والتصوير</h3>
+    <div class="sub">
+      <a href="#">جرافيك</a>
+      <a href="#">هوية بصرية</a>
+      <a href="#">تصوير</a>
+    </div>
+  </div>
+
+</div>
+</li>
+
+<li><a href="#">أعمالنا</a></li>
+<li><a href="#">المقالات</a></li>
+<li><a href="#" class="active home-btn">استشارة</a></li>
+<li><a href="#">اتصل بنا</a></li>
+
+</ul>
+</nav>
+
+<div class="lang" onclick="toggleLang()">
+<span>AR ▼</span>
+
+<div class="lang-box" id="langBox">
+<a href="#"><img src="https://flagcdn.com/eg.svg"> العربية</a>
+<a href="#"><img src="https://flagcdn.com/us.svg"> English</a>
+</div>
+
+</div>
+
+</header>
+<br><br><br><br><br>
+<div class="section">
+
+  <div class="content">
+
+    <h1>استشارة مجانية</h1>
+
+    <h2>هل أنت مستعد لبناء شيء استثنائي؟</h2>
+
+    <p>
+      دعنا نتحدث عن أهدافك، تحدياتك، وكيف يمكننا المساعدة.
+      احجز الآن وابدأ رحلتك نحو النجاح معنا بطريقة احترافية وسهلة.
+    </p>
+
+  </div>
+
+</div>
+<br><br><br><br><br>
+
+<div class="container">
+
+  <!-- الشمال -->
+  <div class="left">
+    <h2>Digital Plus</h2>
+    <h3>اجتماع لمدة 30 دقيقة</h3>
+    <p>Google Meet</p>
+    <p>Africa/Cairo</p>
+  </div>
+
+  <!-- اليمين -->
+  <div class="right">
+
+    <!-- التقويم -->
+    <div class="calendar">
+      <h3>اختر يوم</h3>
+
+      <div class="days" id="days"></div>
+    </div>
+
+    <!-- المواعيد -->
+    <div class="times">
+      <h3>المواعيد</h3>
+
+      <div id="times"></div>
+    </div>
+
+  </div>
+
+</div>
+<br><br><br><br><br><br><br><br><br>
+<footer>
+
+<div class="footer-container">
+
+  <!-- logo -->
+  <div class="footer-col footer-logo">
+    <img src="white logo.png" alt="logo">
+    <p>HCS_ نقدم حلول تسويق رقمي وتصميم وبرمجة باحترافية عالية.</p>
+
+    <div class="social">
+  <a href="#"><i class="fab fa-facebook-f"></i></a>
+  <a href="#"><i class="fab fa-instagram"></i></a>
+  <a href="#"><i class="fab fa-tiktok"></i></a>
+  <a href="#"><i class="fab fa-snapchat"></i></a>
+  <a href="#"><i class="fab fa-youtube"></i></a>
+  <a href="#"><i class="fab fa-linkedin-in"></i></a>
+  <a href="#"><i class="fab fa-whatsapp"></i></a>
+</div>
+</div>
+  <!-- services -->
+  <div class="footer-col">
+     <h3>الخدمات</h3>
+    <a href="AccountManagement.html">ادارة الحسابات السوشايل ميديا</a>
+    <a href="VisualProduction.html">انتاج البصري</a>
+    <a href="production.html">الحملات اعلانية</a>
+    <a href="Websites.html"> المواقع</a>
+    <a href="Stores.html">المتاجر</a>
+    <a href="graphic.html">جرافيك</a>
+    <a href="visual.html">الهوية البصريه</a>
+    <a href="photo.html">تصوير</a>
+  </div>
+
+  <!-- site -->
+  <div class="footer-col">
+    <h3>خريطة الموقع</h3>
+    <a href="about.html">من نحن</a>
+    <a href="portfolio.html">أعمالنا</a>
+    <a href="consultation.html">استشارة</a>
+    <a href="contect.html">اتصل بنا</a>
+  </div>
+
+
+  <!-- contact -->
+  <div class="footer-col contact">
+    <h3>اتصل بنا</h3>
+    <p>01554077040  </p>
+    <p>info@hcs-eg.com</p>
+    <p>دكرنس_الدقهلية_مصر</p>
+  </div>
+
+</div>
+
+<div class="footer-bottom">
+  © 2026 HCS - جميع الحقوق محفوظة
+</div>
+
+</footer>
+
+<script>
+/* منيو موبايل */
+function toggleMenu(){
+  document.getElementById("nav").classList.toggle("active");
+}
+
+/* اللغة */
+function toggleLang(){
+  document.getElementById("langBox").classList.toggle("show");
+}
+
+document.addEventListener("click", function(e){
+  let lang = document.querySelector(".lang");
+  let box = document.getElementById("langBox");
+
+  if(!lang.contains(e.target)){
+    box.classList.remove("show");
+  }
+});
+
+/* سكروول */
+window.addEventListener("scroll", function(){
+  let header = document.querySelector("header");
+
+  if(window.scrollY > 50){
+    header.classList.add("scrolled");
+  }else{
+    header.classList.remove("scrolled");
+  }
+});
+
+/* active links */
+let links = document.querySelectorAll("nav a");
+
+links.forEach(link=>{
+  link.addEventListener("click", function(){
+    links.forEach(l=>l.classList.remove("active"));
+    this.classList.add("active");
+  })
+})
+
+/* الخدمات */
+function toggleServices(e){
+  e.preventDefault();
+  document.getElementById("servicesMenu").classList.toggle("show");
+}
+
+/* المجموعات */
+function toggleGroup(el){
+  el.parentElement.classList.toggle("active");
+}
+
+/* قفل الخدمات عند الضغط خارجها */
+document.addEventListener("click", function(e){
+  let services = document.querySelector(".services");
+  let menu = document.getElementById("servicesMenu");
+
+  if(!services.contains(e.target)){
+    menu.classList.remove("show");
+  }
+});
+const cursor = document.querySelector(".cursor");
+const dot = document.querySelector(".cursor-dot");
+
+document.addEventListener("mousemove", (e)=>{
+  let x = e.clientX;
+  let y = e.clientY;
+
+  dot.style.left = x + "px";
+  dot.style.top = y + "px";
+
+  cursor.style.left = x + "px";
+  cursor.style.top = y + "px";
+});
+
+// إنشاء أيام
+let daysContainer = document.getElementById("days");
+let timesContainer = document.getElementById("times");
+
+let timesList = [
+"9:00am","9:30am","10:00am","10:30am",
+"11:00am","11:30am","12:00pm","12:30pm",
+"1:00pm","1:30pm"
+];
+
+for(let i=1;i<=31;i++){
+  let d = document.createElement("div");
+  d.className="day";
+  d.innerText=i;
+
+  d.onclick = function(){
+    document.querySelectorAll(".day").forEach(e=>e.classList.remove("active"));
+    d.classList.add("active");
+
+    showTimes();
+  }
+
+  daysContainer.appendChild(d);
+}
+
+// عرض المواعيد
+function showTimes(){
+  timesContainer.innerHTML="";
+
+  timesList.forEach(t=>{
+    let div = document.createElement("div");
+    div.className="time";
+    div.innerText=t;
+
+    div.onclick = function(){
+      document.querySelectorAll(".time").forEach(e=>e.classList.remove("active"));
+      div.classList.add("active");
+    }
+
+    timesContainer.appendChild(div);
+  });
+}
+
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HSC</title>
+
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+
+body{
+  margin:0;
+  font-family: 'iBM Plex sans Arabic' , sans-serif;
+  background:#111;
+  height:2000px;
+  cursor:none;
+}
+
+/* الدائرة الكبيرة */
+.cursor{
+  position:fixed;
+  width:40px;
+  height:40px;
+  border:2px solid gold;
+  border-radius:50%;
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  transition:0.1s;
+  z-index:9999;
+}
+
+/* النقطة الصغيرة */
+.cursor-dot{
+  position:fixed;
+  width:8px;
+  height:8px;
+  background:gold;
+  border-radius:50%;
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  z-index:9999;
+}
+
+header{
+  position:fixed;
+  top:10px;
+  width:95%;
+  right:50%;
+  transform:translateX(50%);
+  background:linear-gradient(90deg,#0b0800,hsl(52, 82%, 26%));
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 20px;
+  z-index:999;
+  border-radius:20px;
+  transition:0.3s;
+}
+/* عند النزول */
+header.scrolled{
+  padding:10px 20px;
+}
+
+/* اللوجو */
+.logo img{
+  width:80px;
+  transition:0.3s;
+}
+
+header.scrolled .logo img{
+  width:90px;
+}
+
+/* المنيو */
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:25px;
+  margin:0;
+  padding:0;
+}
+
+nav ul li{
+  position:relative;
+}
+
+nav ul li a{
+  text-decoration:none;
+  color:#fff;
+  font-size:15px;
+  transition:0.3s;
+}
+
+nav ul li a.active,
+nav ul li a:hover{
+  color:hwb(41 0% 74% / 0.708);
+}
+
+/* زر الرئيسية */
+.home-btn{
+  background:linear-gradient(45deg,hsl(55, 56%, 30%),hwb(53 0% 24%));
+  padding:6px 18px;
+  border-radius:20px;
+}
+
+/* ===== الخدمات ===== */
+.dropdown{
+  position:absolute;
+  top:45px;
+  right:0;
+  background:#000;
+  padding:10px;
+  border-radius:10px;
+  display:none;
+  flex-direction:column;
+  min-width:250px;
+}
+
+.dropdown.show{
+  display:flex;
+}
+
+.group h3{
+  margin:0;
+  cursor:pointer;
+  padding:10px;
+  color:#fff;
+  border-bottom:1px solid rgba(255,255,255,0.2);
+  font-size:14px;
+}
+
+.group h3:hover{
+  color:#ffd700;
+}
+
+.sub{
+  display:none;
+  flex-direction:column;
+  padding-right:10px;
+}
+
+.sub a{
+  padding:8px;
+  font-size:13px;
+  color:#fff;
+  text-decoration:none;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.sub a:hover{
+  background:#ffd700;
+  color:#000;
+  border-radius:5px;
+}
+
+.group.active .sub{
+  display:flex;
+}
+
+/* اللغة */
+.lang{
+  position:relative;
+  color:#fff;
+  cursor:pointer;
+}
+
+.lang-box{
+  position:absolute;
+  top:50px;
+  right:0;
+  background:hsl(0, 0%, 0%);
+  border-radius:10px;
+  padding:10px;
+  min-width:130px;
+
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(10px);
+  transition:0.3s;
+}
+.lang-box img{
+  width:18px;
+  height:12px;
+  object-fit:cover;
+  border-radius:2px;
+}
+.lang-box a{
+  color:#fff;
+  text-decoration:none;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:13px;
+  padding:6px;
+}
+
+/* عند hover */
+.lang-box a:hover{
+  color:#ffd700;
+}
+.lang-box.show{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+}
+
+/* موبايل */
+.menu-toggle{
+  display:none;
+  font-size:22px;
+  color:#fff;
+  cursor:pointer;
+}
+
+@media(max-width:768px){
+
+nav{
+  position:absolute;
+  top:70px;
+  right:0;
+  background:hsl(43, 92%, 5%);
+  width:100%;
+  display:none;
+}
+
+nav ul{
+  flex-direction:column;
+  padding:20px;
+}
+
+nav ul li{
+  margin-bottom:15px;
+}
+
+.menu-toggle{
+  display:block;
+}
+
+nav.active{
+  display:block;
+}
+
+}
+
+
+
+
+/* ===== FOOTER ===== */
+footer{
+  background:linear-gradient(180deg,#201506,#141200);
+  padding:60px 40px;
+  color:#fff;
+  position:relative;
+}
+
+/* container */
+.footer-container{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:40px;
+}
+
+/* column */
+.footer-col{
+  min-width:200px;
+}
+
+.footer-col h3{
+  margin-bottom:15px;
+  font-size:18px;
+  color:#fff;
+  position:relative;
+}
+
+.footer-col h3::after{
+  content:"";
+  position:absolute;
+  bottom:-5px;
+  right:0;
+  width:40px;
+  height:2px;
+  background:hsl(46, 100%, 29%);
+}
+
+/* links */
+.footer-col a{
+  display:block;
+  color:#ccc;
+  text-decoration:none;
+  margin:8px 0;
+  font-size:14px;
+  transition:0.3s;
+}
+
+.footer-col a:hover{
+  color:#ffd700;
+  transform:translateX(-5px);
+}
+
+/* logo section */
+.footer-logo img{
+  width:120px;
+  margin-bottom:10px;
+}
+
+.footer-logo p{
+  color:#aaa;
+  font-size:14px;
+  max-width:250px;
+}
+
+/* contact */
+.contact p{
+  margin:8px 0;
+  color:#ccc;
+  font-size:14px;
+}
+
+/* social */
+.social{
+  display:flex;
+  gap:10px;
+  margin-top:15px;
+}
+.social a{
+  display:inline-flex;
+  width:40px;
+  height:40px;
+  margin:5px;
+  justify-content:center;
+  align-items:center;
+  border-radius:50%;
+  background:#111;
+  color:#fff;
+  text-decoration:none;
+  font-size:18px;
+  transition:0.3s;
+}
+
+.social a:hover{
+  background:gold;
+  color:#000;
+  transform:scale(1.1);
+}
+/* bottom */
+.footer-bottom{
+  text-align:center;
+  margin-top:40px;
+  border-top:1px solid rgba(255,255,255,0.1);
+  padding-top:20px;
+  color:#888;
+  font-size:13px;
+}
+
+@media(max-width:768px){
+  .footer-container{
+    flex-direction:column;
+  }
+}
+
+
+
+.contact-hero{
+  position:relative;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:#fff;
+  overflow:hidden;
+
+  /* 👇 4 ألوان */
+  background: linear-gradient(270deg, #271f0f, #433b20, #64542c, #1c1c1c);
+  background-size: 800% 800%;
+  animation: gradientMove 12s ease infinite;
+}
+
+/* حركة الألوان */
+@keyframes gradientMove {
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* الطبقة الشفافة */
+.contact-hero .overlay{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.5);
+  top:0;
+  left:0;
+}
+
+/* المحتوى */
+.content{
+  position:relative;
+  z-index:2;
+  max-width:700px;
+  padding:20px;
+}
+
+/* العناوين */
+.content h1{
+  font-size:50px;
+  margin-bottom:15px;
+}
+
+.content h2{
+  font-size:24px;
+  margin-bottom:15px;
+  color:#ddd;
+}
+
+.content p{
+  font-size:16px;
+  margin-bottom:40px;
+  color:#ccc;
+}
+
+/* SCROLL */
+.scroll{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  font-size:12px;
+  letter-spacing:2px;
+}
+
+/* الدايرة */
+.circle{
+  width:50px;
+  height:50px;
+  border:2px solid #fff;
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  animation: bounce 1.5s infinite;
+}
+
+/* حركة السهم */
+@keyframes bounce{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(8px);}
+}
+
+/* موبايل */
+@media(max-width:768px){
+  .content h1{
+    font-size:32px;
+  }
+
+  .content h2{
+    font-size:18px;
+  }
+}
+
+
+
+#panel{
+  display:none;
+  margin-top:20px;
+  background:#2b1d0e;
+  padding:20px;
+  border-radius:12px;
+  color:#fff;
+  box-shadow:0 0 10px rgba(0,0,0,0.4);
+}
+
+input{
+  padding:10px;
+  margin:5px;
+  border:1px solid #caa64b;
+  border-radius:8px;
+  outline:none;
+  background:#1a1208;
+  color:#fff;
+}
+
+button{
+  width:220px; /* طول الزرار */
+  padding:14px;
+  margin:10px 5px;
+  cursor:pointer;
+
+  background:linear-gradient(135deg, #caa64b, #8b6a1f);
+  color:#111;
+
+  border:none;
+  border-radius:12px;
+
+  font-size:16px;
+  font-weight:bold;
+  letter-spacing:1px;
+
+  transition:0.4s;
+  position:relative;
+  overflow:hidden;
+}
+
+/* لمعة */
+button::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-100%;
+  width:100%;
+  height:100%;
+  background:linear-gradient(120deg, transparent, rgba(255,255,255,0.5), transparent);
+  transition:0.6s;
+}
+
+button:hover::before{
+  left:100%;
+}
+
+/* حركة */
+button:hover{
+  transform:translateY(-4px) scale(1.05);
+  box-shadow:0 12px 25px rgba(202,166,75,0.4);
+}
+
+/* ضغط */
+button:active{
+  transform:scale(0.96);
+}
+/* موبايل */
+@media (max-width:600px){
+  img{
+    width:100px;
+  }
+
+  input, button{
+    width:90%;
+  }
+}
+
+/* ===== الأزرار ===== */
+/* ===== الأزرار ===== */
+.buttons{
+  margin-top:80px;
+  text-align:center;
+}
+
+button{
+  padding:12px 20px;
+  margin:10px;
+  cursor:pointer;
+
+  background:linear-gradient(135deg,#caa64b,#8b6a1f);
+  color:#111;
+
+  border:none;
+  border-radius:10px;
+  font-weight:bold;
+
+  transition:0.3s;
+}
+
+/* الزرار اللي اتضغط عليه */
+button.active{
+  background:hsl(42, 55%, 52%);
+  color:#111;
+  box-shadow:0 0 15px #caa64b;
+}
+
+button:hover{
+  transform:scale(1.05);
+  box-shadow:0 10px 20px rgba(202,166,75,0.4);
+}
+
+/* ===== الصور ===== */
+.gallery{
+  margin-top:40px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:15px;
+}
+
+.gallery img{
+  width:220px;
+  height:150px;
+  object-fit:cover;
+  border-radius:10px;
+  display:none;
+}
+
+/* ===== موبايل ===== */
+@media(max-width:600px){
+  .gallery img{
+    width:90%;
+    height:auto;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="cursor"></div>
+<div class="cursor-dot"></div>
+<header>
+<div class="logo">
+  <img src="white logo.png" alt="logo">
+</div>
+
+<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+<nav id="nav">
+<ul>
+
+<li><a href="index1.html" >الصفحة الرئيسية</a></li>
+<li><a href="about.html">من نحن</a></li>
+
+<li class="services">
+<a href="#" onclick="toggleServices(event)">الخدمات</a>
+
+<div class="dropdown" id="servicesMenu">
+
+  <div class="group">
+    <h3 onclick="toggleGroup(this)">التسويق الرقمي</h3>
+    <div class="sub">
+      <a href="AccountManagement.html">إدارة الحسابات</a>
+      <a href="VisualProduction.html">الإنتاج البصري</a>
+      <a href="production.html">حملات إعلانية</a>
+    </div>
+  </div>
+
+  <div class="group">
+    <h3 onclick="toggleGroup(this)">البرمجة</h3>
+    <div class="sub">
+      <a href="Websites.html">مواقع</a>
+      <a href="Stores.html">متاجر</a>
+    </div>
+  </div>
+
+  <div class="group">
+    <h3 onclick="toggleGroup(this)">التصميم والتصوير</h3>
+    <div class="sub">
+      <a href="graphic.html">جرافيك</a>
+      <a href="visual.html">هوية بصرية</a>
+      <a href="photo.html">تصوير</a>
+    </div>
+  </div>
+
+</div>
+</li>
+
+<li><a href="portfolio.html" class="active home-btn">أعمالنا</a></li>
+<li><a href="articles.html">المقالات</a></li>
+<li><a href="consultation.html">استشارة</a></li>
+<li><a href="contect.html">اتصل بنا</a></li>
+
+</ul>
+</nav>
+
+<div class="lang" onclick="toggleLang()">
+<span>AR ▼</span>
+
+<div class="lang-box" id="langBox">
+<a href="portfolio.html"><img src="https://flagcdn.com/eg.svg"> العربية</a>
+<a href="#"><img src="https://flagcdn.com/us.svg"> English</a>
+</div>
+
+</div>
+
+</header>
+<br><br><br><br><br>
+<section class="contact-hero">
+
+  <div class="overlay"></div>
+
+  <div class="content">
+    <h1>معرض الاعمال</h1>
+
+    <h2>شاهد كيف نحول الأفكار إلى تأثير رقمي </h2>
+
+    <p>
+      استكشف مجموعة منتقاة من أفضل أعمالنا — من
+      الفيديوهات الإبداعية وأنظمة التصميم إلى المواقع الإلكترونية
+      والتطبيقات التي حققت نجاحًا ملموسًا.
+    </p>
+
+    <div class="scroll">
+      <span>SCROLL DOWN</span>
+      <div class="circle">
+        <i class="fas fa-arrow-down"></i>
+      </div>
+    </div>
+  </div>
+
+</section>
+<br><br><br><br><br>
+<!-- زرار الدخول -->
+<button onclick="openLogin()">الرفع</button>
+
+<!-- تسجيل الدخول -->
+<div id="loginBox" style="display:none;">
+  <input type="text" id="user" placeholder="الاسم">
+  <input type="password" id="pass" placeholder="الباسورد">
+  <button onclick="checkLogin()">تأكيد</button>
+</div>
+
+<!-- لوحة التحكم -->
+<div id="panel">
+  
+  <h3>رفع صورة</h3>
+
+  <input type="file" id="fileInput">
+  <button onclick="uploadImage()">رفع صورة</button>
+
+  <div id="gallery"></div>
+
+</div>
+<BR><BR><BR><BR><BR>
+
+<!-- ===== الأزرار ===== -->
+<div class="buttons">
+  <button onclick="showImages('all', this)">كل المشاريع</button>
+  <button onclick="showImages('marketing', this)">التسويق الرقمي</button>
+  <button onclick="showImages('programming', this)">البرمجة</button>
+  <button onclick="showImages('design', this)">التصميمات</button>
+</div>
+
+<!-- ===== الصور ===== -->
+<div class="gallery">
+
+  <!-- تسويق -->
+  <img src="https://via.placeholder.com/300x200" class="marketing">
+  <img src="https://via.placeholder.com/300x200" class="marketing">
+
+  <!-- برمجة -->
+  <img src="https://via.placeholder.com/300x200" class="programming">
+  <img src="https://via.placeholder.com/300x200" class="programming">
+
+  <!-- تصميم -->
+  <img src="https://via.placeholder.com/300x200" class="design">
+  <img src="https://via.placeholder.com/300x200" class="design">
+
+</div>
+
+<br><br><br><br><br>
+<footer>
+
+<div class="footer-container">
+
+  <!-- logo -->
+  <div class="footer-col footer-logo">
+    <img src="white logo.png" alt="logo">
+    <p>HCS_ نقدم حلول تسويق رقمي وتصميم وبرمجة باحترافية عالية.</p>
+
+    <div class="social">
+  <a href="#"><i class="fab fa-facebook-f"></i></a>
+  <a href="#"><i class="fab fa-instagram"></i></a>
+  <a href="#"><i class="fab fa-tiktok"></i></a>
+  <a href="#"><i class="fab fa-snapchat"></i></a>
+  <a href="#"><i class="fab fa-youtube"></i></a>
+  <a href="#"><i class="fab fa-linkedin-in"></i></a>
+  <a href="#"><i class="fab fa-whatsapp"></i></a>
+</div>
+</div>
+  <!-- services -->
+  <div class="footer-col">
+    <h3>الخدمات</h3>
+    <a href="AccountManagement.html">ادارة الحسابات السوشايل ميديا</a>
+    <a href="VisualProduction.html">انتاج البصري</a>
+    <a href="production.html">الحملات اعلانية</a>
+    <a href="Websites.html"> المواقع</a>
+    <a href="Stores.html">المتاجر</a>
+    <a href="graphic.html">جرافيك</a>
+    <a href="visual.html">الهوية البصريه</a>
+    <a href="photo.html">تصوير</a>
+  </div>
+
+  <!-- site -->
+  <div class="footer-col">
+    <h3>خريطة الموقع</h3>
+    <a href="about.html">من نحن</a>
+    <a href="portfolio.html">أعمالنا</a>
+    <a href="consultation.html">استشارة</a>
+    <a href="contect.html">اتصل بنا</a>
+  </div>
+
+
+  <!-- contact -->
+  <div class="footer-col contact">
+    <h3>اتصل بنا</h3>
+    <p>01554077040  </p>
+    <p>info@hcs-eg.com</p>
+    <p>دكرنس_الدقهلية_مصر</p>
+  </div>
+
+</div>
+
+<div class="footer-bottom">
+  © 2026 HCS - جميع الحقوق محفوظة
+</div>
+
+</footer>
+
+<script>
+/* منيو موبايل */
+function toggleMenu(){
+  document.getElementById("nav").classList.toggle("active");
+}
+
+/* اللغة */
+function toggleLang(){
+  document.getElementById("langBox").classList.toggle("show");
+}
+
+document.addEventListener("click", function(e){
+  let lang = document.querySelector(".lang");
+  let box = document.getElementById("langBox");
+
+  if(!lang.contains(e.target)){
+    box.classList.remove("show");
+  }
+});
+
+/* سكروول */
+window.addEventListener("scroll", function(){
+  let header = document.querySelector("header");
+
+  if(window.scrollY > 50){
+    header.classList.add("scrolled");
+  }else{
+    header.classList.remove("scrolled");
+  }
+});
+
+/* active links */
+let links = document.querySelectorAll("nav a");
+
+links.forEach(link=>{
+  link.addEventListener("click", function(){
+    links.forEach(l=>l.classList.remove("active"));
+    this.classList.add("active");
+  })
+})
+
+/* الخدمات */
+function toggleServices(e){
+  e.preventDefault();
+  document.getElementById("servicesMenu").classList.toggle("show");
+}
+
+/* المجموعات */
+function toggleGroup(el){
+  el.parentElement.classList.toggle("active");
+}
+
+/* قفل الخدمات عند الضغط خارجها */
+document.addEventListener("click", function(e){
+  let services = document.querySelector(".services");
+  let menu = document.getElementById("servicesMenu");
+
+  if(!services.contains(e.target)){
+    menu.classList.remove("show");
+  }
+});
+const cursor = document.querySelector(".cursor");
+const dot = document.querySelector(".cursor-dot");
+
+document.addEventListener("mousemove", (e)=>{
+  let x = e.clientX;
+  let y = e.clientY;
+
+  dot.style.left = x + "px";
+  dot.style.top = y + "px";
+
+  cursor.style.left = x + "px";
+  cursor.style.top = y + "px";
+});
+
+
+
+
+// الاسم والباسورد الصح
+const correctUser = "hcsegypt";
+const correctPass = "MahmoudHassan@2026MH";
+
+// فتح فورم الدخول
+function openLogin(){
+  document.getElementById("loginBox").style.display = "block";
+}
+
+// التحقق
+function checkLogin(){
+  let u = document.getElementById("user").value;
+  let p = document.getElementById("pass").value;
+
+  if(u === correctUser && p === correctPass){
+    document.getElementById("loginBox").style.display = "none";
+    document.getElementById("panel").style.display = "block";
+  } else {
+    alert("اسم أو باسورد غلط ❌");
+  }
+}
+
+
+
+
+function showImages(category, btn){
+
+  let images = document.querySelectorAll('.gallery img');
+  let buttons = document.querySelectorAll('.buttons button');
+
+  /* إزالة active من كل الأزرار */
+  buttons.forEach(b => b.classList.remove('active'));
+
+  /* إضافة active للزرار اللي اتضغط */
+  btn.classList.add('active');
+
+  /* عرض الصور */
+  images.forEach(img => {
+    if(category === 'all'){
+      img.style.display = 'block';
+    }else{
+      if(img.classList.contains(category)){
+        img.style.display = 'block';
+      }else{
+        img.style.display = 'none';
+      }
+    }
+  });
+}
+
+/* أول ما الصفحة تفتح */
+document.querySelector('.buttons button').classList.add('active');
+showImages('all', document.querySelector('.buttons button'));
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

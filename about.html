@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HSC</title>
+
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+
+body{
+  margin:0;
+  font-family:'iBM Plex sans Arabic', sans-serif;
+  background:#111;
+  height:2000px;
+  cursor:none;
+}
+
+/* الدائرة الكبيرة */
+.cursor{
+  position:fixed;
+  width:40px;
+  height:40px;
+  border:2px solid gold;
+  border-radius:50%;
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  transition:0.1s;
+  z-index:9999;
+}
+
+/* النقطة الصغيرة */
+.cursor-dot{
+  position:fixed;
+  width:8px;
+  height:8px;
+  background:gold;
+  border-radius:50%;
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  z-index:9999;
+}
+
+header{
+  position:fixed;
+  top:10px;
+  width:95%;
+  right:50%;
+  transform:translateX(50%);
+  background:linear-gradient(90deg,#0b0800,hsl(52, 82%, 26%));
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 20px;
+  z-index:999;
+  border-radius:20px;
+  transition:0.3s;
+}
+/* عند النزول */
+header.scrolled{
+  padding:10px 20px;
+}
+
+/* اللوجو */
+.logo img{
+  width:80px;
+  transition:0.3s;
+}
+
+header.scrolled .logo img{
+  width:90px;
+}
+
+/* المنيو */
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:25px;
+  margin:0;
+  padding:0;
+}
+
+nav ul li{
+  position:relative;
+}
+
+nav ul li a{
+  text-decoration:none;
+  color:#fff;
+  font-size:15px;
+  transition:0.3s;
+}
+
+nav ul li a.active,
+nav ul li a:hover{
+  color:hwb(41 0% 74% / 0.708);
+}
+
+/* زر الرئيسية */
+.home-btn{
+  background:linear-gradient(45deg,hsl(55, 56%, 30%),hwb(53 0% 24%));
+  padding:6px 18px;
+  border-radius:20px;
+}
+
+/* ===== الخدمات ===== */
+.dropdown{
+  position:absolute;
+  top:45px;
+  right:0;
+  background:#000;
+  padding:10px;
+  border-radius:10px;
+  display:none;
+  flex-direction:column;
+  min-width:250px;
+}
+
+.dropdown.show{
+  display:flex;
+}
+
+.group h3{
+  margin:0;
+  cursor:pointer;
+  padding:10px;
+  color:#fff;
+  border-bottom:1px solid rgba(255,255,255,0.2);
+  font-size:14px;
+}
+
+.group h3:hover{
+  color:#ffd700;
+}
+
+.sub{
+  display:none;
+  flex-direction:column;
+  padding-right:10px;
+}
+
+.sub a{
+  padding:8px;
+  font-size:13px;
+  color:#fff;
+  text-decoration:none;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.sub a:hover{
+  background:#ffd700;
+  color:#000;
+  border-radius:5px;
+}
+
+.group.active .sub{
+  display:flex;
+}
+
+/* اللغة */
+.lang{
+  position:relative;
+  color:#fff;
+  cursor:pointer;
+}
+
+.lang-box{
+  position:absolute;
+  top:50px;
+  right:0;
+  background:hsl(0, 0%, 0%);
+  border-radius:10px;
+  padding:10px;
+  min-width:130px;
+
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(10px);
+  transition:0.3s;
+}
+.lang-box img{
+  width:18px;
+  height:12px;
+  object-fit:cover;
+  border-radius:2px;
+}
+.lang-box a{
+  color:#fff;
+  text-decoration:none;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:13px;
+  padding:6px;
+}
+
+/* عند hover */
+.lang-box a:hover{
+  color:#ffd700;
+}
+.lang-box.show{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+}
+
+/* موبايل */
+.menu-toggle{
+  display:none;
+  font-size:22px;
+  color:#fff;
+  cursor:pointer;
+}
+/* ===== MOBILE HEADER FIX ===== */
+@media(max-width:768px){
+
+  header{
+    top:5px;
+    width:95%;
+    padding:10px 15px;
+    border-radius:15px;
+  }
+
+  /* اللوجو */
+  .logo img{
+    width:60px;
+  }
+
+  /* زرار المنيو */
+  .menu-toggle{
+    display:block;
+    font-size:24px;
+  }
+
+  /* المنيو */
+  nav{
+    position:absolute;
+    top:60px;
+    right:0;
+    width:100%;
+    background:#000;
+    border-radius:0 0 15px 15px;
+    display:none;
+    padding:10px 0;
+  }
+
+  nav ul{
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+    padding:10px;
+  }
+
+  nav ul li{
+    margin:0;
+  }
+
+  nav ul li a{
+    font-size:14px;
+    display:block;
+    width:100%;
+    padding:10px;
+  }
+
+  /* عند الفتح */
+  nav.active{
+    display:block;
+  }
+
+  /* dropdown يظبط */
+  .dropdown{
+    position:static;
+    width:100%;
+    margin-top:5px;
+  }
+
+  /* اللغة */
+  .lang-box{
+    position:static;
+    width:100%;
+    margin-top:5px;
+  }
+}
+
+
+
+
+
+/* ===== FOOTER ===== */
+footer{
+  background:linear-gradient(180deg,#201506,#141200);
+  padding:60px 40px;
+  color:#fff;
+  position:relative;
+}
+
+/* container */
+.footer-container{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:40px;
+}
+
+/* column */
+.footer-col{
+  min-width:200px;
+}
+
+.footer-col h3{
+  margin-bottom:15px;
+  font-size:18px;
+  color:#fff;
+  position:relative;
+}
+
+.footer-col h3::after{
+  content:"";
+  position:absolute;
+  bottom:-5px;
+  right:0;
+  width:40px;
+  height:2px;
+  background:hsl(46, 100%, 29%);
+}
+
+/* links */
+.footer-col a{
+  display:block;
+  color:#ccc;
+  text-decoration:none;
+  margin:8px 0;
+  font-size:14px;
+  transition:0.3s;
+}
+
+.footer-col a:hover{
+  color:#ffd700;
+  transform:translateX(-5px);
+}
+
+/* logo section */
+.footer-logo img{
+  width:120px;
+  margin-bottom:10px;
+}
+
+.footer-logo p{
+  color:#aaa;
+  font-size:14px;
+  max-width:250px;
+}
+
+/* contact */
+.contact p{
+  margin:8px 0;
+  color:#ccc;
+  font-size:14px;
+}
+
+/* social */
+.social{
+  display:flex;
+  gap:10px;
+  margin-top:15px;
+}
+.social a{
+  display:inline-flex;
+  width:40px;
+  height:40px;
+  margin:5px;
+  justify-content:center;
+  align-items:center;
+  border-radius:50%;
+  background:#111;
+  color:#fff;
+  text-decoration:none;
+  font-size:18px;
+  transition:0.3s;
+}
+
+.social a:hover{
+  background:gold;
+  color:#000;
+  transform:scale(1.1);
+}
+/* bottom */
+.footer-bottom{
+  text-align:center;
+  margin-top:40px;
+  border-top:1px solid rgba(255,255,255,0.1);
+  padding-top:20px;
+  color:#888;
+  font-size:13px;
+}
+/* ===== MOBILE FOOTER FIX ===== */
+@media(max-width:768px){
+
+  footer{
+    padding:40px 20px;
+    text-align:center;
+  }
+
+  .footer-container{
+    flex-direction:column;
+    align-items:center;
+    gap:25px;
+  }
+
+  .footer-col{
+    width:100%;
+    max-width:300px;
+  }
+
+  /* العناوين */
+  .footer-col h3{
+    font-size:16px;
+  }
+
+  /* الخط تحت العنوان */
+  .footer-col h3::after{
+    right:50%;
+    transform:translateX(50%);
+  }
+
+  /* اللينكات */
+  .footer-col a{
+    font-size:14px;
+    margin:6px 0;
+  }
+
+  /* اللوجو */
+  .footer-logo img{
+    width:100px;
+    margin:auto;
+  }
+
+  .footer-logo p{
+    max-width:100%;
+    font-size:13px;
+  }
+
+  /* السوشيال */
+  .social{
+    justify-content:center;
+  }
+
+  .social a{
+    width:35px;
+    height:35px;
+    font-size:16px;
+  }
+
+  /* الكونتكت */
+  .contact p{
+    font-size:13px;
+  }
+
+  /* البوتوم */
+  .footer-bottom{
+    font-size:12px;
+    margin-top:25px;
+  }
+}
+
+/* الكارد */
+.hero{
+  width:90%;
+  max-width:900px;
+  padding:60px 40px;
+  border-radius:30px;
+  background: linear-gradient(145deg,#332b00,#1a1200);
+  box-shadow:0 0 40px rgba(255, 162, 0, 0.2);
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  margin:auto;
+}
+
+/* العنوان */
+.hero h1{
+  color:#fff;
+  font-size:42px;
+  margin-bottom:20px;
+}
+
+/* الكلمة المتحركة */
+.word{
+  color:#ffcf4c;
+  display:inline-block;
+  min-width:120px;
+  transition:all 0.5s ease;
+  opacity:0;
+  transform:translateY(10px);
+}
+
+/* الوصف */
+.hero p{
+  color:#ccc;
+  font-size:18px;
+  margin-bottom:30px;
+  line-height:1.6;
+}
+
+/* الزرار */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 25px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  font-size:16px;
+  color:#fff;
+  background:linear-gradient(90deg,#ffd900,#ffb700);
+  transition:0.3s;
+  text-decoration:none;
+}
+
+.btn:hover{
+  transform:scale(1.05);
+}
+
+/* الأيقونة */
+.icon{
+  width:18px;
+  height:18px;
+}
+
+/* ====== Responsive ====== */
+/* ===== MOBILE FIX HERO ===== */
+@media (max-width: 768px){
+
+  .hero{
+    width:95%;
+    padding:35px 18px;
+    border-radius:18px;
+  }
+
+  .hero h1{
+    font-size:26px;
+    line-height:1.4;
+  }
+
+  .hero p{
+    font-size:14px;
+    line-height:1.6;
+  }
+
+  .word{
+    min-width:auto;
+    font-size:16px;
+  }
+
+  .btn{
+    width:100%;
+    justify-content:center;
+    font-size:14px;
+    padding:12px 15px;
+  }
+
+  .icon{
+    width:16px;
+    height:16px;
+  }
+}
+
+/* موبايل صغير جدًا */
+@media (max-width: 480px){
+
+  .hero{
+    padding:25px 12px;
+  }
+
+  .hero h1{
+    font-size:22px;
+  }
+
+  .hero p{
+    font-size:13px;
+  }
+
+  .word{
+    font-size:15px;
+  }
+}
+
+
+/* ===== الهيدر ===== */
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  padding:40px;
+}
+
+.top h1{
+  font-size:32px;
+  color:#fff;
+}
+
+.top p{
+  max-width:400px;
+  color:#fff;
+  opacity:0.8;
+}
+/* ===== الكروت ===== */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:20px;
+  padding:20px 40px;
+}
+
+/* ===== الكارت ===== */
+.card{
+  background:#1f160a;
+  padding:20px;
+  border-radius:12px;
+  text-align:center;
+  border:1px solid #3a2803;
+
+  color:#fff;
+
+  /* حركة مستمرة */
+  animation:moveUp 6s linear infinite;
+}
+
+/* حركة من تحت لفوق */
+@keyframes moveUp{
+  0%{
+    transform:translateY(40px);
+    opacity:0;
+  }
+
+  20%{
+    opacity:1;
+  }
+
+  80%{
+    opacity:1;
+  }
+
+  100%{
+    transform:translateY(-40px);
+    opacity:0;
+  }
+}
+
+/* تأخير عشان يطلعوا ورا بعض */
+.card:nth-child(1){animation-delay:0s;}
+.card:nth-child(2){animation-delay:0.3s;}
+.card:nth-child(3){animation-delay:0.6s;}
+.card:nth-child(4){animation-delay:0.9s;}
+.card:nth-child(5){animation-delay:1.2s;}
+.card:nth-child(6){animation-delay:1.5s;}
+.card:nth-child(7){animation-delay:1.8s;}
+.card:nth-child(8){animation-delay:2.1s;}
+.card:nth-child(9){animation-delay:2.4s;}
+.card:nth-child(10){animation-delay:2.7s;}
+.card:nth-child(11){animation-delay:3s;}
+.card:nth-child(12){animation-delay:3.3s;}
+.card:nth-child(13){animation-delay:3.6s;}
+.card:nth-child(14){animation-delay:3.9s;}
+.card:nth-child(15){animation-delay:4.2s}
+
+/* Hover */
+.card:hover{
+  transform:scale(1.05);
+  box-shadow:0 15px 25px rgba(0,0,0,0.5);
+}
+/* النجوم */
+.stars{
+  color:#caa64b;
+  font-size:18px;
+  margin-bottom:10px;
+}
+
+/* النصوص */
+.date,
+.text,
+.name{
+  color:#fff;
+}
+
+.date{
+  opacity:0.7;
+  font-size:12px;
+}
+
+.text{
+  font-size:14px;
+  margin-bottom:10px;
+}
+
+.name{
+  font-weight:bold;
+  color:#caa64b;
+}
+/* ===== MOBILE FIX ===== */
+@media (max-width: 768px){
+
+  /* الهيدر */
+  .top{
+    flex-direction:column;
+    text-align:center;
+    padding:20px 15px;
+    gap:15px;
+  }
+
+  .top h1{
+    font-size:24px;
+  }
+
+  .top p{
+    font-size:14px;
+    max-width:100%;
+  }
+
+  /* الكروت */
+  .cards{
+    grid-template-columns:1fr !important;
+    padding:15px;
+    gap:15px;
+  }
+
+  /* الكارت */
+  .card{
+    padding:15px;
+    animation:none; /* مهم جدًا عشان الموبايل */
+  }
+
+  .card:hover{
+    transform:scale(1.02);
+  }
+
+  .text{
+    font-size:13px;
+  }
+
+  .name{
+    font-size:14px;
+  }
+}
+
+/* موبايل صغير */
+@media (max-width: 480px){
+
+  .top h1{
+    font-size:20px;
+  }
+
+  .top p{
+    font-size:13px;
+  }
+
+  .cards{
+    padding:10px;
+  }
+
+  .card{
+    padding:12px;
+  }
+}
+
+
+/* ===== النص ===== */
+.section{
+  text-align:center;
+  padding:50px;
+  color:#fff;
+  background:#1a1208;
+}
+
+.section h1{
+  font-size:32px;
+}
+
+.section h3{
+  color:#ccc;
+  margin-bottom:30px;
+}
+
+/* ===== الجريد ===== */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+
+/* ===== الصورة ===== */
+.box{
+  position:relative;
+  overflow:hidden;
+  border-radius:12px;
+  border:2px solid #caa64b;
+}
+
+.box img{
+  width:100%;
+  height:250px;
+  object-fit:cover;
+  display:block;
+  transition:0.4s;
+}
+
+/* ===== الطبقة الشفافة ===== */
+.overlay{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+
+  background:rgba(0,0,0,0.6);
+  color:#fff;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+
+  opacity:0;
+  transition:0.4s;
+  padding:15px;
+  text-align:center;
+}
+
+/* ظهور عند hover */
+.box:hover .overlay{
+  opacity:1;
+}
+
+/* تكبير الصورة */
+.box:hover img{
+  transform:scale(1.1);
+}
+
+/* النص داخل overlay */
+.overlay h4{
+  color:#caa64b;
+  margin-bottom:10px;
+}
+/* ===== MOBILE FIX ===== */
+@media (max-width: 768px){
+
+  .section{
+    padding:30px 15px;
+  }
+
+  .section h1{
+    font-size:24px;
+  }
+
+  .section h3{
+    font-size:14px;
+    margin-bottom:20px;
+  }
+
+  /* الجريد */
+  .grid{
+    grid-template-columns:1fr !important;
+    gap:12px;
+  }
+
+  /* الصندوق */
+  .box img{
+    height:200px;
+  }
+
+  /* overlay موبايل */
+  .overlay{
+    opacity:1; /* عشان اللمس بدل hover */
+    background:rgba(0,0,0,0.4);
+  }
+
+  .overlay h4{
+    font-size:16px;
+  }
+
+  .overlay p{
+    font-size:13px;
+  }
+}
+
+/* موبايل صغير */
+@media (max-width: 480px){
+
+  .section h1{
+    font-size:20px;
+  }
+
+  .box img{
+    height:180px;
+  }
+
+  .overlay{
+    padding:10px;
+  }
+}
+
+
+
+/* ===== Section ===== */
+.section{
+  padding:80px 20px;
+}
+
+/* ===== Layout ===== */
+.container{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:40px;
+  flex-wrap:wrap;
+}
+
+/* عكس الاتجاه */
+.reverse{
+  flex-direction:row-reverse;
+}
+
+/* ===== Text ===== */
+.text{
+  flex:1;
+  min-width:300px;
+}
+
+.text h1{
+  font-size:38px;
+  margin-bottom:10px;
+}
+
+.text h3{
+  font-size:22px;
+  color:#caa64b;
+  margin-bottom:15px;
+}
+
+.text p{
+  color:#ccc;
+  line-height:1.9;
+  font-size:30px;
+}
+
+/* ===== Images ===== */
+.images{
+  flex:1;
+  min-width:100px;
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.images img{
+  width:80%;
+  height:520px; /* كان 250px */
+  max-height:580px; /* زودنا الحد */
+  border-radius:15px;
+  border:2px solid #caa64b;
+  object-fit:cover;
+}
+/* ===== Button ===== */
+.btn-box{
+  text-align:center;
+  margin-top:60px;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:15px 30px;
+  background:#caa64b;
+  color:#000;
+  text-decoration:none;
+  border-radius:50px;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+.btn:hover{
+  background:#fff;
+  transform:scale(1.05);
+}
+/* ===== MOBILE FIX ===== */
+@media (max-width: 768px){
+
+  .section{
+    padding:40px 15px;
+  }
+
+  .container{
+    flex-direction:column;
+    text-align:center;
+    gap:25px;
+  }
+
+  .text{
+    min-width:100%;
+  }
+
+  .text h1{
+    font-size:26px;
+  }
+
+  .text h3{
+    font-size:18px;
+  }
+
+  .text p{
+    font-size:15px;
+    line-height:1.7;
+  }
+
+  .images{
+    width:100%;
+    align-items:center;
+  }
+
+  .images img{
+    width:100%;
+    height:auto;
+    max-height:300px;
+  }
+
+  .btn-box{
+    margin-top:30px;
+  }
+
+  .btn{
+    width:100%;
+    justify-content:center;
+    padding:12px 20px;
+  }
+}
+
+/* موبايل صغير */
+@media (max-width: 480px){
+
+  .text h1{
+    font-size:22px;
+  }
+
+  .text h3{
+    font-size:16px;
+  }
+
+  .text p{
+    font-size:14px;
+  }
+
+  .images img{
+    max-height:250px;
+  }
+}
+
+/* ===== HERO SECTION ONLY ===== */
+.hero-section{
+  background:hsl(44, 100%, 19%);
+  margin:100px;
+  border-radius:25px;
+  padding:50px;
+  color:#fff;
+  box-sizing:border-box;
+}
+
+/* Top */
+.hero-section .top{
+  display:flex;
+  align-items:center;
+  gap:40px;
+  flex-wrap:wrap;
+}
+
+/* Logo */
+.hero-section .logo{
+  width:110px;
+  height:auto;
+  object-fit:contain;
+  filter:drop-shadow(0 0 10px #fff);
+}
+
+/* Text */
+.hero-section .text{
+  flex:1;
+}
+
+.hero-section .text h1{
+  font-size:40px;
+  line-height:1.6;
+  font-weight:300;
+}
+
+.hero-section .text span{
+  color:hwb(43 1% 81%);
+}
+
+/* Line */
+.hero-section .line{
+  margin:40px 0;
+  height:1px;
+  background:#2b1c0030;
+}
+
+/* Bottom */
+.hero-section .bottom{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:20px;
+}
+
+/* Button */
+.hero-section .btn-box{
+  display:flex;
+  justify-content:flex-start;
+  width:100%;
+  margin-top:20px;
+}
+
+.hero-section .btn{
+  background:#8b6a1f;
+  color:#fff;
+  padding:14px 35px;
+  border-radius:50px;
+  text-decoration:none;
+  font-weight:bold;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  transition:0.3s;
+}
+
+.hero-section .btn:hover{
+  background:#caa64b;
+  transform:scale(1.05);
+}
+
+/* Icon */
+.hero-section .icon{
+  width:40px;
+  height:40px;
+  background:#fff;
+  color:#000;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* Info */
+.hero-section .info{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  max-width:300px;
+}
+
+.hero-section .info p{
+  color:#ddd;
+  line-height:1.6;
+}
+
+/* ===== MOBILE ONLY THIS SECTION ===== */
+@media(max-width:768px){
+
+  .hero-section{
+    margin:20px;
+    padding:25px;
+  }
+
+  .hero-section .top{
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .hero-section .bottom{
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .hero-section .text h1{
+    font-size:24px;
+  }
+
+  .hero-section .logo{
+    width:80px;
+  }
+
+  .hero-section .btn-box{
+    justify-content:center;
+  }
+}
+</style>
+</head>
+
+
+</style>
+</head>
+
+<body>
+<div class="cursor"></div>
+<div class="cursor-dot"></div>
+<header>
+<div class="logo">
+  <img src="white logo.png" alt="logo">
+</div>
+
+<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+<nav id="nav">
+<ul>
+
+<li><a href="index1.html" >الصفحة الرئيسية</a></li>
+<li><a href="about.html" class="active home-btn">من نحن</a></li>
+
+<li class="services">
+<a href="#" onclick="toggleServices(event)">الخدمات</a>
+
+<div class="dropdown" id="servicesMenu">
+
+  <div class="group">
+    <h3 onclick="toggleGroup(this)">التسويق الرقمي</h3>
+    <div class="sub">
+      <a href="AccountManagement.html">إدارة الحسابات</a>
+      <a href="VisualProduction.html">الإنتاج البصري</a>
+      <a href="production.html">حملات إعلانية</a>
+    </div>
+  </div>
+
+  <div class="group">
+    <h3 onclick="toggleGroup(this)">البرمجة</h3>
+    <div class="sub">
+      <a href="Websites.html">مواقع</a>
+      <a href="Stores.html">متاجر</a>
+    </div>
+  </div>
+
+  <div class="group">
+    <h3 onclick="toggleGroup(this)">التصميم والتصوير</h3>
+    <div class="sub">
+      <a href="graphic.html">جرافيك</a>
+      <a href="visual.html">هوية بصرية</a>
+      <a href="photo.html">تصوير</a>
+    </div>
+  </div>
+
+</div>
+</li>
+
+<li><a href="portfolio.html">أعمالنا</a></li>
+<li><a href="articles.html">المقالات</a></li>
+<li><a href="consultation.html">استشارة</a></li>
+<li><a href="contect.html">اتصل بنا</a></li>
+
+</ul>
+</nav>
+
+<div class="lang" onclick="toggleLang()">
+<span>AR ▼</span>
+
+<div class="lang-box" id="langBox">
+<a href="about.html"><img src="https://flagcdn.com/eg.svg"> العربية</a>
+<a href="#"><img src="https://flagcdn.com/us.svg"> English</a>
+</div>
+
+</div>
+</header>
+<BR><BR><BR><BR><BR><BR><BR>
+
+<section class="hero-section">
+
+  <!-- ===== Top ===== -->
+  <div class="top">
+
+    <!-- لوجو -->
+   <img src="white logo.png" class="logo">
+
+    <!-- النص -->
+    <div class="text">
+      <h1>
+        يعمل فريقنا الخبير كـ <span>امتداد لفريقك</span> —<br>
+        يسرّع التسليم بنسبة 50% ويبتكر تصاميم،<br>
+        <span>مواقع إلكترونية</span>، و<span>تطبيقات</span> تحدث تأثيرًا حقيقيًا.
+      </h1>
+    </div>
+
+  </div>
+
+  <div class="line"></div>
+
+  <!-- ===== Bottom ===== -->
+  <div class="bottom">
+
+    <!-- زرار -->
+    <a href="#" class="btn">
+      ⚡ وظّف فريقنا
+    </a>
+
+    <!-- info -->
+    <div class="info">
+      <div class="icon">✨</div>
+      <p>
+        مدعوم بأكثر من 120 متخصصًا جاهزون للبدء والتوسع والتسليم فورًا.
+      </p>
+    </div>
+
+    <div class="info">
+      <div class="icon">✨</div>
+      <p>
+        وفر أموالك ووسع نطاق عملك مع فريقنا الخبير.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+<br><br><bbr><br><br><br><br>
+
+<!-- ===== رؤيتنا ===== -->
+<section class="section">
+  <div class="container">
+
+    <!-- النص -->
+    <div class="text">
+      <h1>رؤيتنا</h1>
+
+      <h3>تمكين المستقبل من خلال الابتكار الرقمي</h3>
+
+      <p>
+        في ديجيتال بلس، نتخيل مستقبلاً تتوحد فيه الإبداع والتكنولوجيا لدفع العلامات التجارية إلى الأمام.
+        نحول الأفكار إلى تجارب رقمية جريئة — من التصاميم الجذابة إلى الحلول السلسة للمواقع والتطبيقات.
+        نمكّن الشركات لتقود وتلهم وتترك أثراً دائماً في عالم رقمي متغير باستمرار.
+      </p>
+
+      <h3>#1 نحن لا نتبع المستقبل. نحن نبنيه</h3>
+    </div>
+
+    <!-- الصور -->
+    <div class="images">
+    
+      <img src="our-vision.webp">
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ===== مهمتنا ===== -->
+<section class="section">
+  <div class="container reverse">
+
+    <!-- النص -->
+    <div class="text">
+      <h1>مهمتنا</h1>
+
+      <h3>تحويل الأفكار الطموحة إلى تأثير رقمي دائم</h3>
+
+      <p>
+        في ديجيتال بلس، مهمتنا تمكين العلامات التجارية بحلول رقمية إبداعية ومبتكرة ومدفوعة بالنتائج.
+        نحن ملتزمون بتقديم تجارب تأسر الجمهور وتقوي التفاعل وتحفز نمو الأعمال.
+        من خلال الفيديوهات الإبداعية والتصاميم المتميزة والمواقع الإلكترونية القوية وتطبيقات الجوال الذكية،
+        نساعد شركاءنا على التسريع والتألق وتشكيل مستقبلهم الرقمي بثقة.
+        نحن لا نقيس النجاح بعدد المشاريع المنفذة فقط — بل بالتأثير الحقيقي الذي نخلقه لكل علامة تجارية نعمل معها.
+      </p>
+    </div>
+
+    <!-- الصور -->
+    <div class="images">
+      <img src="our-mission.webp">
+    </div>
+
+  </div>
+
+  <!-- زرار -->
+  <div class="btn-box">
+    <a href="#" class="btn">
+      <i class="fas fa-paper-plane"></i>
+      تواصل معنا الآن
+    </a>
+  </div>
+
+</section>
+<br><Br><br><br><BR><BR><BR>
+<div class="section">
+
+  <!-- العنوان -->
+  <h1>أهدافنا الاستراتيجية</h1>
+  <h3>استراتيجيات واضحة. إبداعات جريئة. تأثير دائم</h3>
+
+  <!-- الصور -->
+  <div class="grid">
+
+    <div class="box">
+      <img src="https://via.placeholder.com/400x300" alt="">
+      <div class="overlay">
+        <h4>تركيز على العملاء</h4>
+        <p>وضع العملاء في مركز قراراتنا.</p>
+      </div>
+    </div>
+
+    <div class="box">
+      <img src="https://via.placeholder.com/400x300" alt="">
+      <div class="overlay">
+        <h4>خلق القيمة</h4>
+        <p>تقديم قيمة تجارية قابلة للقياس</p>
+      </div>
+    </div>
+
+    <div class="box">
+      <img src="https://via.placeholder.com/400x300" alt="">
+      <div class="overlay">
+        <h4>الاستدامة</h4>
+        <p>الابتكار مع مراعاة التأثير البيئي طويل الأمد.</p>
+      </div>
+    </div>
+
+    <div class="box">
+      <img src="https://via.placeholder.com/400x300" alt="">
+      <div class="overlay">
+        <h4>التعاون </h4>
+        <p> الشراكة لتحقيق نجاح مشترك.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+<br><Br><br><br><BR><BR><BR>
+
+<!-- ===== العنوان ===== -->
+<div class="top">
+  <h1>ماذا يقول عملاؤنا عنا</h1>
+  <p>
+    نساعد العلامات التجارية الجريئة على النمو من خلال التصاميم الإبداعية، 
+    المواقع الإلكترونية، والتطبيقات — كل قصة نجاح هي مكافأتنا الحقيقية.
+  </p>
+</div>
+
+<!-- ===== الكروت ===== -->
+<div class="cards">
+
+  <!-- كرري الكارت ده 15 مرة -->
+  <div class="card">
+    <div class="stars">★★★★★</div>
+    <div class="date">2024 / 5 / 10</div>
+    <div class="text">خدمة ممتازة وتصميم احترافي فعلاً</div>
+    <div class="name">أحمد محمد</div>
+  </div>
+
+  <div class="card">
+    <div class="stars">★★★★★</div>
+    <div class="date">2024 / 6 / 2</div>
+    <div class="text">التعامل كان سهل والنتيجة رائعة</div>
+    <div class="name">سارة علي</div>
+  </div>
+
+  <div class="card">
+    <div class="stars">★★★★★</div>
+    <div class="date">2024 / 7 / 15</div>
+    <div class="text">أفضل فريق تعاملت معاه</div>
+    <div class="name">محمد خالد</div>
+  </div>
+
+  <!-- كرري لحد 15 -->
+  <div class="card"><div class="stars">★★★★★</div><div class="date">2024/6/7</div><div class="text">شغل ممتاز</div><div class="name">محمود محمد</div></div>
+  <div class="card"><div class="stars">★★★★★</div><div class="date">2024/8/9</div><div class="text">نتيجة رائعة</div><div class="name">احمد السيد</div></div>
+  <div class="card"><div class="stars">★★★★★</div><div class="date">2024/8/8</div><div class="text">احترافي جداً</div><div class="name">محمد احمد</div></div>
+
+  <div class="card"><div class="stars">★★★★★</div><div class="date">2024/3/7</div><div class="text">ممتاز</div><div class="name">عبد الله</div></div>
+  <div class="card"><div class="stars">★★★★★</div><div class="date">2024/8/5</div><div class="text">جميل جداً</div><div class="name">السيد احمد</div></div>
+  <div class="card"><div class="stars">★★★★★</div><div class="date">2024/9/9</div><div class="text">شغل عالي</div><div class="name">مني السيد</div></div>
+
+  <div class="card"><div class="stars">★★★★★</div><div class="date">2024/6/1</div><div class="text">تجربة ممتازة</div><div class="name">خالد ابراهيم</div></div>
+  <div class="card"><div class="stars">★★★★★</div><div class="date">2024/5/1</div><div class="text">احترافية</div><div class="name">ساره احمد</div></div>
+  <div class="card"><div class="stars">★★★★★</div><div class="date">2024/1/2</div><div class="text">مذهل</div><div class="name">منه احمد</div></div>
+
+  <div class="card"><div class="stars">★★★★★</div><div class="date">2024/12/5</div><div class="text">رائع</div><div class="name">ابراهيم محمود</div></div>
+  <div class="card"><div class="stars">★★★★★</div><div class="date">2024/3/4</div><div class="text">مميز</div><div class="name">علاء احمد</div></div>
+  <div class="card"><div class="stars">★★★★★</div><div class="date">2024/3/4</div><div class="text">قوي</div><div class="name">مصطفي</div></div>
+
+</div>
+
+<br><Br><br><br><BR><BR><BR>
+<div class="hero">
+  <h1>
+    صمم علامتك التجارية 
+    <span class="word" id="word">الرائدة</span>
+  </h1>
+  <p>
+دعنا نستكشف كيف يمكن للحلول الرقمية الصحيحة أن تحول رؤيتك إلى واقع من خلال دمج التكنولوجيا الذكية مع تأثير الأعمال الحقيقي.
+  </p>
+<button class="btn" onclick="window.location.href='booking.html'">
+  <svg class="icon" viewBox="0 0 24 24" fill="white">
+    <path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 14.5h-2v-2h2v2zm0-4h-2V7h2v5.5z"/>
+  </svg>
+  احجز مكالمة
+</button>
+</div>
+<br><br><br><br><br><br>
+<footer>
+<div class="footer-container">
+
+  <!-- logo -->
+  <div class="footer-col footer-logo">
+    <img src="white logo.png" alt="logo">
+    <p>HCS_ نقدم حلول تسويق رقمي وتصميم وبرمجة باحترافية عالية.</p>
+
+    <div class="social">
+  <a href="#"><i class="fab fa-facebook-f"></i></a>
+  <a href="#"><i class="fab fa-instagram"></i></a>
+  <a href="#"><i class="fab fa-tiktok"></i></a>
+  <a href="#"><i class="fab fa-snapchat"></i></a>
+  <a href="#"><i class="fab fa-youtube"></i></a>
+  <a href="#"><i class="fab fa-linkedin-in"></i></a>
+  <a href="#"><i class="fab fa-whatsapp"></i></a>
+</div>
+</div>
+  <!-- services -->
+  <div class="footer-col">
+    <h3>الخدمات</h3>
+    <a href="AccountManagement.html">ادارة الحسابات السوشايل ميديا</a>
+    <a href="VisualProduction.html">انتاج البصري</a>
+    <a href="production.html">الحملات اعلانية</a>
+    <a href="Websites.html"> المواقع</a>
+    <a href="Stores.html">المتاجر</a>
+    <a href="graphic.html">جرافيك</a>
+    <a href="visual.html">الهوية البصريه</a>
+    <a href="photo.html">تصوير</a>
+  </div>
+
+  <!-- site -->
+  <div class="footer-col">
+    <h3>خريطة الموقع</h3>
+    <a href="about.html">من نحن</a>
+    <a href="portfolio.html">أعمالنا</a>
+    <a href="consultation.html">استشارة</a>
+    <a href="contect.html">اتصل بنا</a>
+  </div>
+
+  <!-- contact -->
+  <div class="footer-col contact">
+    <h3>اتصل بنا</h3>
+    <p>01554077040  </p>
+    <p>info@hcs-eg.com</p>
+    <p>دكرنس_الدقهلية_مصر</p>
+  </div>
+
+</div>
+
+<div class="footer-bottom">
+  © 2026 HCS - جميع الحقوق محفوظة
+</div>
+
+</footer>
+
+<script>
+/* منيو موبايل */
+function toggleMenu(){
+  document.getElementById("nav").classList.toggle("active");
+}
+
+/* اللغة */
+function toggleLang(){
+  document.getElementById("langBox").classList.toggle("show");
+}
+
+document.addEventListener("click", function(e){
+  let lang = document.querySelector(".lang");
+  let box = document.getElementById("langBox");
+
+  if(!lang.contains(e.target)){
+    box.classList.remove("show");
+  }
+});
+
+/* سكروول */
+window.addEventListener("scroll", function(){
+  let header = document.querySelector("header");
+
+  if(window.scrollY > 50){
+    header.classList.add("scrolled");
+  }else{
+    header.classList.remove("scrolled");
+  }
+});
+
+/* active links */
+let links = document.querySelectorAll("nav a");
+
+links.forEach(link=>{
+  link.addEventListener("click", function(){
+    links.forEach(l=>l.classList.remove("active"));
+    this.classList.add("active");
+  })
+})
+
+/* الخدمات */
+function toggleServices(e){
+  e.preventDefault();
+  document.getElementById("servicesMenu").classList.toggle("show");
+}
+
+/* المجموعات */
+function toggleGroup(el){
+  el.parentElement.classList.toggle("active");
+}
+
+/* قفل الخدمات عند الضغط خارجها */
+document.addEventListener("click", function(e){
+  let services = document.querySelector(".services");
+  let menu = document.getElementById("servicesMenu");
+
+  if(!services.contains(e.target)){
+    menu.classList.remove("show");
+  }
+});
+const cursor = document.querySelector(".cursor");
+const dot = document.querySelector(".cursor-dot");
+
+document.addEventListener("mousemove", (e)=>{
+  let x = e.clientX;
+  let y = e.clientY;
+
+  dot.style.left = x + "px";
+  dot.style.top = y + "px";
+
+  cursor.style.left = x + "px";
+  cursor.style.top = y + "px";
+});
+const words = ["الرائدة", "الناجحة", "المؤثرة"];
+let i = 0;
+const wordEl = document.getElementById("word");
+
+function changeWord(){
+  wordEl.style.opacity = 0;
+  wordEl.style.transform = "translateY(10px)";
+
+  setTimeout(()=>{
+    i = (i + 1) % words.length;
+    wordEl.textContent = words[i];
+
+    wordEl.style.opacity = 1;
+    wordEl.style.transform = "translateY(0)";
+  },300);
+}
+
+setInterval(changeWord, 2000);
+function setTab(el){
+  let tabs = document.querySelectorAll(".tab");
+  tabs.forEach(t => t.classList.remove("active"));
+  el.classList.add("active");
+}
+
+// انيميشن العد
+const counters = document.querySelectorAll('.number');
+
+counters.forEach(counter => {
+  const updateCount = () => {
+    const target = +counter.getAttribute('data-target');
+    const count = +counter.innerText;
+
+    const increment = target / 100;
+
+    if(count < target){
+      counter.innerText = Math.ceil(count + increment);
+      setTimeout(updateCount, 20);
+    } else {
+      counter.innerText = target.toLocaleString();
+    }
+  };
+
+  updateCount();
+});
+
+let cards = document.querySelectorAll(".card");
+
+function showOnScroll(){
+  let triggerBottom = window.innerHeight * 0.85;
+
+  cards.forEach(card => {
+    let cardTop = card.getBoundingClientRect().top;
+
+    if(cardTop < triggerBottom){
+      card.classList.add("show");
+    }
+  });
+}
+
+window.addEventListener("scroll", showOnScroll);
+
+/* أول تحميل */
+showOnScroll();
+</script>
+
+</body>
+</html>
